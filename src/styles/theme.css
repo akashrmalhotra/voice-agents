@@ -1,0 +1,208 @@
+/* Theme Customization CSS Variables */
+:root {
+  /* Default colors */
+  --primary: #3b82f6;
+  --secondary: #64748b;
+  --accent: #f59e0b;
+  
+  /* Default typography */
+  --font-family: 'Inter', sans-serif;
+  --font-size: 14px;
+  --font-weight: normal;
+  
+  /* Default spacing */
+  --border-radius: 8px;
+}
+
+/* Apply custom properties to all elements */
+* {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size) !important;
+  font-weight: var(--font-weight) !important;
+}
+
+/* Ensure theme variables are applied to all text elements */
+body, html {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size) !important;
+  font-weight: var(--font-weight) !important;
+}
+
+/* Apply to all text elements */
+p, span, div, h1, h2, h3, h4, h5, h6, button, input, textarea, select, label {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size) !important;
+  font-weight: var(--font-weight) !important;
+}
+
+/* Override shadcn/ui components with custom properties */
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--secondary) !important;
+}
+
+.text-secondary {
+  color: var(--secondary) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+/* Apply border radius to all rounded elements */
+.rounded,
+.rounded-md,
+.rounded-lg,
+.rounded-xl {
+  border-radius: var(--border-radius) !important;
+}
+
+/* Dark mode overrides */
+.dark {
+  --primary: var(--primary);
+  --secondary: var(--secondary);
+  --accent: var(--accent);
+}
+
+/* Dark mode text color overrides */
+.dark button {
+  color: white !important;
+}
+
+.dark button * {
+  color: white !important;
+}
+
+.dark button span {
+  color: white !important;
+}
+
+.dark button svg {
+  color: white !important;
+}
+
+.dark .text-primary {
+  color: white !important;
+}
+
+.dark .text-secondary {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-muted-foreground {
+  color: #94a3b8 !important;
+}
+
+.dark .text-foreground {
+  color: white !important;
+}
+
+.dark .text-card-foreground {
+  color: white !important;
+}
+
+.dark .text-popover-foreground {
+  color: white !important;
+}
+
+.dark .text-destructive {
+  color: #fca5a5 !important;
+}
+
+.dark .text-destructive-foreground {
+  color: #7f1d1d !important;
+}
+
+/* Dark mode button variants - more specific selectors */
+.dark button[data-variant="default"],
+.dark button[data-variant="destructive"],
+.dark button[data-variant="outline"],
+.dark button[data-variant="secondary"],
+.dark button[data-variant="ghost"] {
+  color: white !important;
+}
+
+.dark button[data-variant="outline"] {
+  color: white !important;
+  border-color: #374151 !important;
+}
+
+.dark button[data-variant="secondary"] {
+  color: white !important;
+  background-color: #374151 !important;
+}
+
+.dark button[data-variant="link"] {
+  color: #60a5fa !important;
+}
+
+/* Force white text on all button content */
+.dark button,
+.dark button > *,
+.dark button span,
+.dark button div,
+.dark button p {
+  color: white !important;
+}
+
+/* Specific overrides for button icons and text */
+.dark button svg {
+  color: white !important;
+  fill: white !important;
+}
+
+.dark button .lucide {
+  color: white !important;
+}
+
+/* Apply theme to specific components */
+[data-theme="custom"] {
+  --primary: var(--primary);
+  --secondary: var(--secondary);
+  --accent: var(--accent);
+  --font-family: var(--font-family);
+  --font-size: var(--font-size);
+  --font-weight: var(--font-weight);
+  --border-radius: var(--border-radius);
+}
+
+/* Ensure theme is applied to the entire document */
+html,
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+}
+
+/* Override Tailwind's default border radius */
+.rounded {
+  border-radius: var(--border-radius) !important;
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px) !important;
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px) !important;
+}
+
+.rounded-xl {
+  border-radius: calc(var(--border-radius) + 6px) !important;
+}
+
