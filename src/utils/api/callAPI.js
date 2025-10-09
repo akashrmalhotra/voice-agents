@@ -1,4 +1,4 @@
-import {  apiToken, callDetailWithId, callStatsUrl, getOutbondCallURL } from "../config";
+import {  apiToken, getOutbondCallURL } from "../config";
 
 // start outbound call
 export const getOutbondCall = async (data) => {

@@ -1,4 +1,4 @@
-import { apiToken, chatApiUrl, chatSessionURl } from "../config";
+import { apiToken, chatApiUrl } from "../config";
 
 // chat api start
 export const chatApi = async (payload) =>  {

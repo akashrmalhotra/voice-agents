@@ -1,7 +1,7 @@
 // start get all phone number
 
 
-import { apiToken, phoneNumberByOrgIdURL, phoneNumberURL } from "../config"
+import { apiToken, phoneNumberURL } from "../config"
 
 export const getAllPhoneNumber = async () => {
     try {
