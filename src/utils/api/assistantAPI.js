@@ -49,36 +49,12 @@ export const getAssistantFetchExternal = async (id) => {
 
 // end assistant fetch external
 
-// delete assistant start
-
-export const deleteAssistantID = async (id) => {
-  try {
-    const deleteAssistantURL = `${assistantUrl}/${id}`;
-    const response = await fetch(deleteAssistantURL, {
-      method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiToken
-        }
-    })
-    const res = await response.json();
-    if (!response.ok) {
-      throw new Error(res.message || 'Network response is not ok');
-    }
-    return res;
-  } catch(e) {
-    throw new Error(e.message || "Delete failed")
-  }
-}
-
-// delete assistant end
 
 export const updateAssistant = async (id, data) => {
   const updateAssistantURL = `${assistantUrl}/${id}`;
 
 
   try {
-    console.log('Updating assistant:', id, 'with data:', data);
 
     const response = await fetch(updateAssistantURL, {
       method: 'PATCH',

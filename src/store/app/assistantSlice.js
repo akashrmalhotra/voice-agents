@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
-  deleteAssistantID,
   getAllAssistant,
   getAssistantFetchExternal,
   updateAssistant
@@ -48,8 +47,6 @@ export const saveAssistantDetail = createAsyncThunk(
   async ({ assistantId, userOrgId }, { rejectWithValue, getState, dispatch }) => {
     try {
       const { updateData } = getState().assistantsApp;
-      console.log('Updating assistant with data:', updateData);
-      console.log('Assistant ID:', assistantId);
 
       const response = await updateAssistant(assistantId, updateData);
 
@@ -66,18 +63,6 @@ export const saveAssistantDetail = createAsyncThunk(
   }
 );
 
-// Delete an assistant
-export const deleteAssistant = createAsyncThunk(
-  "assistants/deleteAssistant",
-  async ({ assistantId }, { rejectWithValue }) => {
-    try {
-      const response = await deleteAssistantID(assistantId);
-      return response;
-    } catch (e) {
-      return rejectWithValue(e.message || "Failed to delete assistant");
-    }
-  }
-);
 
 const assistantSlice = createSlice({
   name: "assistants",
@@ -85,7 +70,6 @@ const assistantSlice = createSlice({
   reducers: {
     // Append/merge new data into activeDetail
     appendToAssistantDetail: (state, action) => {
-      console.log('Appending to assistant detail:', action.payload);
       
       // Validate firstMessageMode if present
       if (action.payload.firstMessageMode) {
@@ -116,7 +100,6 @@ const assistantSlice = createSlice({
         };
       }
       
-      console.log('Updated updateData:', state.updateData);
     },
   },
   extraReducers: (builder) => {
@@ -164,22 +147,6 @@ const assistantSlice = createSlice({
         state.detailError = action.payload || action.error.message;
       })
 
-      // Delete Assistant
-      .addCase(deleteAssistant.pending, (state) => {
-        state.status = "deleting";
-        state.error = null;
-      })
-      .addCase(deleteAssistant.fulfilled, (state, action) => {
-        state.status = "deleted";
-        state.activeDetail = { id: null };
-        state.value = state.value.filter(
-          (item) => item.id !== action.meta.arg.assistantId
-        );
-      })
-      .addCase(deleteAssistant.rejected, (state, action) => {
-        state.status = "failed";
-        state.error = action.payload || action.error.message;
-      });
   },
 });
 

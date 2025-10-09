@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { deleteAssistant } from '@/store/slices/assistantsSlice'
-import { saveAssistantDetail, deleteAssistant as deleteAssistantRedux } from '@/store/app/assistantSlice'
-import { updateAssistant as updateAssistantAPI, deleteAssistantID } from '@/utils/api/assistantAPI'
+import { saveAssistantDetail } from '@/store/app/assistantSlice'
+import { updateAssistant as updateAssistantAPI } from '@/utils/api/assistantAPI'
 import { createSession } from '@/utils/api/sessionAPI'
 import { chatApi } from '@/utils/api/chatApi'
 import { Button } from '@/components/ui/button'
@@ -99,9 +99,6 @@ export default function RightPanel({ onSave }) {
   const handleDeleteConfirm = async () => {
     setIsDeleting(true)
     try {
-      // Call the API to delete the assistant
-      await deleteAssistantID(currentAssistantId)
-      
       // Update Redux state
       dispatch(deleteAssistant(currentAssistantId))
       
@@ -200,41 +197,6 @@ export default function RightPanel({ onSave }) {
     }
   };
 
-  // Web call functionality
-  const startCall = (e) => {
-    e.preventDefault();
-
-    const firstMessage = assistantDetails?.firstMessage || '';
-    const promptMessage = assistantDetails?.model?.messages?.[0]?.content || '';
-
-    const extractVars = (text) =>
-      (text.match(/{{\s*([\w\d_]+)\s*}}/g) || []).map((v) => v.replace(/{{\s*|\s*}}/g, ''));
-
-    const variables = Array.from(new Set([...extractVars(firstMessage), ...extractVars(promptMessage)]));
-
-    if (variables.length > 0) {
-      setShowVariableModal(true);
-    } else {
-      triggerWebCall({});
-    }
-  };
-
-  const triggerWebCall = async (variables) => {
-    // For now, just show a placeholder since we don't have Vapi integration
-    toast.info('Web call functionality will be implemented with Vapi integration');
-    setStartWebCall(true);
-    setTimeout(() => setStartWebCall(false), 3000);
-  };
-
-  const stopCall = () => {
-    setStartWebCall(false);
-    setCallDuration(0);
-  };
-
-  const handleVariableSubmit = (filledVariables) => {
-    setShowVariableModal(false);
-    triggerWebCall(filledVariables);
-  };
 
   const formatDuration = (seconds) => {
     const mins = String(Math.floor(seconds / 60)).padStart(2, '0');

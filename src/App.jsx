@@ -1,34 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Provider } from 'react-redux'
 import { store } from '@/store'
-import { hasApiKey, getApiKey } from '@/utils/apiKeyManager'
+import { hasApiKey } from '@/utils/apiKeyManager'
 import Sidebar from '@/components/Sidebar'
 import MainContent from '@/components/MainContent'
 import RightPanel from '@/components/RightPanel'
 import CreateAssistantDialog from '@/components/CreateAssistantDialog'
 import ApiKeySetup from '@/components/ApiKeySetup'
 import ApiKeyValidator from '@/components/ApiKeyValidator'
-import { Button } from '@/components/ui/button'
-import { Menu } from 'lucide-react'
 import { Toaster } from 'sonner'
 import '@/styles/theme.css'
 
 function App() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
-    const saved = localStorage.getItem('sidebar-collapsed')
-    return saved ? JSON.parse(saved) : false
-  })
-
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const saved = localStorage.getItem('sidebar-collapsed')
-      setSidebarCollapsed(saved ? JSON.parse(saved) : false)
-    }
-    
-    window.addEventListener('storage', handleStorageChange)
-    return () => window.removeEventListener('storage', handleStorageChange)
-  }, [])
 
   const handleSave = () => {
     // This function is passed to RightPanel for save functionality

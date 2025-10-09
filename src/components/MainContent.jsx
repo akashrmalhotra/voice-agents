@@ -6,7 +6,7 @@ import LLMTab from './tabs/LLMTab'
 import TranscriberTab from './tabs/TranscriberTab'
 import HeaderComponent from './HeaderComponent'
 import AssistantShimmer from './AssistantShimmer'
-import { Copy, Bot, Plus } from 'lucide-react'
+import { Bot, Plus } from 'lucide-react'
 
 export default function MainContent({ onCreateAssistant }) {
   // Get assistant details from the new Redux structure
